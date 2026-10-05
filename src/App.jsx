@@ -4,6 +4,7 @@ import experience from "./data/experience.js";
 import projects from "./data/projects.js";
 import skills from "./data/skills.js";
 import education from "./data/education.js";
+import about from "./data/about.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -36,11 +37,11 @@ export default function App() {
 
       <main id="main" className="swiss-noise">
         <Hero profile={profile} />
-        <About />
+        <About about={about} />
+        <Education education={education} />
         <Experience experience={experience} />
         <Projects projects={projects} />
         <Skills skills={skills} />
-        <Education education={education} />
         <Contact profile={profile} />
       </main>
 

@@ -1,16 +1,13 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
-import { SectionHeader } from "./About.jsx";
-
-const ease = [0, 0, 0.2, 1];
+import Section, { ease } from "./Section.jsx";
 
 export default function Experience({ experience }) {
   const pref = useReducedMotion();
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section id="experience" className="border-b-4 border-black">
-      <SectionHeader num="02" title="Experience" />
+    <Section id="experience" num="03" title="Experience">
 
       <div>
         {experience.map((exp, i) => {
@@ -46,12 +43,13 @@ export default function Experience({ experience }) {
                       </div>
                       <div className={`text-sm mt-0.5 font-medium ${isOpen ? "text-gray-400" : "text-gray-600"}`}>
                         {exp.company}
+                        <span className="hidden md:inline">&nbsp;·&nbsp;{exp.location}</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-4 flex-shrink-0">
-                    <span className={`hidden sm:block text-xs font-medium tabular-nums ${isOpen ? "text-gray-500" : "text-gray-500"}`}>
+                    <span className="hidden sm:block text-xs font-medium tabular-nums text-gray-500">
                       {exp.period}
                     </span>
                     {/* Plus icon rotates to × on open */}
@@ -106,6 +104,6 @@ export default function Experience({ experience }) {
           );
         })}
       </div>
-    </section>
+    </Section>
   );
 }

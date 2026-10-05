@@ -1,21 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { ease } from "./Section.jsx";
 
 const STATS = [
-  { num: "2+",   label: "Years Exp" },
-  { num: "200+", label: "Tickets Closed" },
-  { num: "0",    label: "Defects Shipped" },
-  { num: "3",    label: "OEM Programs" },
+  { num: "3",    label: "Years in industry" },
+  { num: "3",    label: "OEM programs" },
+  { num: "200+", label: "Jira issues owned" },
+  { num: "2028", label: "M.S. expected" },
 ];
 
-/* Snappy easing — no spring, no bounce */
-const ease = [0, 0, 0.2, 1];
-
 export default function Hero({ profile }) {
-  const socials = profile.links.filter((l) =>
-    ["LinkedIn", "GitHub", "Instagram"].includes(l.label)
-  );
-
   return (
     <section
       id="top"
@@ -31,7 +25,7 @@ export default function Hero({ profile }) {
           transition={{ duration: 0.3, ease }}
         >
           <span className="w-2 h-2 bg-[#ff3000] flex-shrink-0" aria-hidden="true" />
-          <span className="swiss-label text-[#ff3000]">01 — Available for Work</span>
+          <span className="swiss-label text-[#ff3000]">{profile.status}</span>
         </motion.div>
 
         {/* Main layout */}
@@ -75,7 +69,7 @@ export default function Hero({ profile }) {
 
             {/* Tagline */}
             <motion.p
-              className="text-base md:text-lg text-gray-600 leading-relaxed max-w-lg mb-10"
+              className="text-base md:text-lg text-gray-600 leading-relaxed max-w-xl mb-10"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease, delay: 0.5 }}
@@ -90,8 +84,8 @@ export default function Hero({ profile }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease, delay: 0.55 }}
             >
-              <a href="#contact" className="btn btn-primary">
-                Get in Touch
+              <a href="#projects" className="btn btn-primary">
+                See Projects
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" />
                 </svg>
@@ -149,16 +143,14 @@ export default function Hero({ profile }) {
             {/* Meta info box — dot-pattern muted background */}
             <div className="border-4 border-t-0 border-black p-5 bg-[#f2f2f2] swiss-dots">
               <div className="space-y-4">
-                <div>
-                  <div className="swiss-label text-gray-500 mb-1">Location</div>
-                  <div className="text-sm font-semibold">{profile.location}</div>
-                </div>
-                <div>
-                  <div className="swiss-label text-gray-500 mb-1">Currently at</div>
-                  <div className="text-sm font-semibold">Stoneridge, Inc.</div>
-                </div>
+                {profile.now.map(({ label, value }) => (
+                  <div key={label}>
+                    <div className="swiss-label text-gray-500 mb-1">{label}</div>
+                    <div className="text-sm font-semibold">{value}</div>
+                  </div>
+                ))}
                 <div className="pt-3 border-t-2 border-black flex flex-wrap gap-x-5 gap-y-2">
-                  {socials.map((s) => (
+                  {profile.links.map((s) => (
                     <a
                       key={s.label}
                       href={s.href}

@@ -96,75 +96,78 @@ body {
   .swiss-wrap { padding-left: 4rem; padding-right: 4rem; }
 }
 
-/* ─────────────────────────────────────────────
-   TAGS / CHIPS
-───────────────────────────────────────────── */
+/* Component classes live in a layer so Tailwind utilities (hidden, h-9…) can override them */
+@layer components {
+  /* ─────────────────────────────────────────────
+     TAGS / CHIPS
+  ───────────────────────────────────────────── */
 
-.tag {
-  display: inline-block;
-  padding: 0.2rem 0.5rem;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border: 1px solid #000000;
-  line-height: 1.5;
-  transition: background 0.15s ease, color 0.15s ease;
-  cursor: default;
-}
+  .tag {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid #000000;
+    line-height: 1.5;
+    transition: background 0.15s ease, color 0.15s ease;
+    cursor: default;
+  }
 
-.tag:hover {
-  background: #000000;
-  color: #ffffff;
-}
+  .tag:hover {
+    background: #000000;
+    color: #ffffff;
+  }
 
-/* ─────────────────────────────────────────────
-   BUTTONS
-───────────────────────────────────────────── */
+  /* ─────────────────────────────────────────────
+     BUTTONS
+  ───────────────────────────────────────────── */
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0 1.5rem;
-  height: 3rem;
-  font-family: "Inter", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-  white-space: nowrap;
-  border: none;
-  outline: none;
-}
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1.5rem;
+    height: 3rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    white-space: nowrap;
+    border: none;
+    outline: none;
+  }
 
-.btn:focus-visible {
-  outline: 2px solid #ff3000;
-  outline-offset: 2px;
-}
+  .btn:focus-visible {
+    outline: 2px solid #ff3000;
+    outline-offset: 2px;
+  }
 
-.btn-primary {
-  background: #000000;
-  color: #ffffff;
-}
+  .btn-primary {
+    background: #000000;
+    color: #ffffff;
+  }
 
-.btn-primary:hover {
-  background: #ff3000;
-}
+  .btn-primary:hover {
+    background: #ff3000;
+  }
 
-.btn-secondary {
-  background: transparent;
-  color: #000000;
-  border: 2px solid #000000;
-}
+  .btn-secondary {
+    background: transparent;
+    color: #000000;
+    border: 2px solid #000000;
+  }
 
-.btn-secondary:hover {
-  background: #000000;
-  color: #ffffff;
+  .btn-secondary:hover {
+    background: #000000;
+    color: #ffffff;
+  }
 }
 
 /* ─────────────────────────────────────────────
