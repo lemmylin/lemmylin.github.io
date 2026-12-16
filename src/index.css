@@ -235,3 +235,44 @@ h1, h2, h3, h4 { text-wrap: balance; }
 @media print {
   .reveal, .rise, .grow-x { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
+
+/* ─────────────────────────────────────────────
+   PAGE TRANSITION (Root.jsx)
+   Red when entering the portfolio, night-sky when going back to the cats.
+───────────────────────────────────────────── */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  place-items: center;
+  clip-path: circle(0px at 50% 50%);
+}
+.wipe[data-to="portfolio"] { background: #ff3000; color: #ffffff; }
+.wipe[data-to="landing"] { background: #0b0816; color: #f4efe9; }
+.wipe-word > span {
+  display: none;
+  font-weight: 900;
+  font-size: clamp(3rem, 13vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  animation: wipe-word 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+.wipe[data-to="portfolio"] [data-for="portfolio"],
+.wipe[data-to="landing"] [data-for="landing"] { display: block; }
+.wipe [data-for="landing"] {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+@keyframes wipe-word {
+  from { transform: scale(0.85); opacity: 0; filter: blur(10px); }
+  40% { opacity: 1; filter: blur(0); }
+  to { transform: scale(1.04); opacity: 1; }
+}
+
+/* Placeholder while the landing chunk loads */
+.landing-shell { position: fixed; inset: 0; background: #0b0816; }

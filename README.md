@@ -12,9 +12,26 @@ npm run dev       # http://localhost:5173
 npm run build     # outputs to dist/ (not committed)
 ```
 
+## Pages
+
+| URL | What it is |
+|---|---|
+| `/` | The 3D intro: a floating island at night, Lemmy on the couch petting both cats. A "Portfolio" button is visible from the first frame. |
+| `/portfolio/` | The Swiss-style portfolio. Direct links and reloads work; this page never downloads three.js. |
+
+Both are one React app (`src/Root.jsx`) built from two HTML entries (`index.html`, `portfolio/index.html`; see `vite.config.js`). `Root` switches between them with a wipe transition and `history.pushState`, so the browser's back button works. Old links like `/#projects` are redirected to `/portfolio/#projects`.
+
+### The 3D intro (`src/landing/`)
+
+- `Landing.jsx`: the text on top of the scene (headline, rotating "I build…" line, CTA, clock, pet counter, custom cursor). It lazy-loads `scene.js`, and falls back to a flat gradient if WebGL isn't available.
+- `scene.js`: three.js. Everything is modeled from primitives in code: the couch, blankets, Lemmy (two-bone IK arms that stroke the cats), the gray cat (purring, eyes closed) and the tabby-and-white cat (canvas-painted stripes and face, slow blinks, head follows your cursor), the lamp, the Mac mini, a shader sky, a distant city with nods to Shanghai and Macau, bloom and film grain. The colors are in the `C` palette at the top.
+- `landing.css`: styles for the intro only (code-split with it).
+- Clickable: both cats (hearts and a line), Lemmy (waves), the lamp (on/off), the Mac mini. Lines are in `lines` in `scene.js`.
+- `prefers-reduced-motion` skips the camera swoop and the wipe.
+
 ## Where things live
 
-All the content is in `src/data/`. Components in `src/components/` just render it.
+All the portfolio content is in `src/data/`. Components in `src/components/` just render it.
 
 | File | What it holds |
 |---|---|

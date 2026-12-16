@@ -17,8 +17,15 @@ import Footer from "./components/Footer.jsx";
 
 const resumeHref = `${import.meta.env.BASE_URL}Resume.pdf`;
 
-export default function App() {
+export default function Portfolio({ onBack, landingHref, onPrefetchLanding }) {
   const [showTop, setShowTop] = React.useState(false);
+
+  // Arriving with a section in the URL (e.g. /portfolio/#projects): React rendered after the
+  // browser tried to scroll, so do it now.
+  React.useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   React.useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600);
@@ -35,7 +42,7 @@ export default function App() {
         Skip to content
       </a>
 
-      <Header resumeHref={resumeHref} />
+      <Header resumeHref={resumeHref} onBack={onBack} landingHref={landingHref} onPrefetchLanding={onPrefetchLanding} />
 
       <main id="main">
         <Hero profile={profile} resumeHref={resumeHref} />

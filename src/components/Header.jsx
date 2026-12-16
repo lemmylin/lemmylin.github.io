@@ -9,7 +9,23 @@ const NAV = [
   { href: "#contact",    label: "Contact" },
 ];
 
-export default function Header({ resumeHref }) {
+/* Little cat head, for the "back to the 3D intro" button */
+function CatIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M4 4l4.5 4h7L20 4v9.5c0 3.6-3.6 6.5-8 6.5s-8-2.9-8-6.5V4z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="miter"
+      />
+      <rect x="8.5" y="11.5" width="2" height="2" fill="currentColor" />
+      <rect x="13.5" y="11.5" width="2" height="2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export default function Header({ resumeHref, onBack, landingHref = "/", onPrefetchLanding }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,6 +59,14 @@ export default function Header({ resumeHref }) {
       document.removeEventListener("mousedown", onClick);
     };
   }, [menuOpen]);
+
+  const back = (e) => {
+    if (!onBack || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    setMenuOpen(false);
+    const r = e.currentTarget.getBoundingClientRect();
+    onBack({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  };
 
   return (
     <header
@@ -86,6 +110,19 @@ export default function Header({ resumeHref }) {
 
         {/* Right actions */}
         <div className="flex items-center gap-2">
+          <a
+            href={landingHref}
+            onClick={back}
+            onMouseEnter={onPrefetchLanding}
+            onFocus={onPrefetchLanding}
+            aria-label="Back to the 3D intro with the cats"
+            title="Back to the cats"
+            className="group w-10 h-10 lg:w-9 lg:h-9 flex items-center justify-center border-2 border-ink hover:bg-accent hover:border-accent hover:text-white transition-colors duration-150"
+          >
+            <span className="transition-transform duration-200 group-hover:-rotate-12">
+              <CatIcon />
+            </span>
+          </a>
           <a href={resumeHref} target="_blank" rel="noreferrer" className="hidden lg:inline-flex btn btn-secondary h-9 px-4">
             Résumé&nbsp;↗
           </a>
@@ -133,9 +170,17 @@ export default function Header({ resumeHref }) {
               target="_blank"
               rel="noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="py-3.5 swiss-label text-ink hover:text-accent-ink transition-colors duration-150"
+              className="py-3.5 border-b border-rule swiss-label text-ink hover:text-accent-ink transition-colors duration-150"
             >
               Résumé (PDF)&nbsp;↗
+            </a>
+            <a
+              href={landingHref}
+              onClick={back}
+              className="py-3.5 flex items-center gap-3 swiss-label text-ink hover:text-accent-ink transition-colors duration-150"
+            >
+              <CatIcon />
+              Back to the cats
             </a>
           </div>
         </div>
