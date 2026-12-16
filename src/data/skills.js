@@ -1,5 +1,5 @@
 const skills = [
-  { label: "Languages", items: ["C", "C++", "Python", "Bash", "JavaScript", "Java", "Dart"] },
+  { label: "Languages", items: ["C", "C++", "Python", "SQL", "Swift", "Bash", "JavaScript", "TypeScript", "Java", "Dart"] },
   {
     label: "Automotive",
     items: ["AUTOSAR Classic (RTE, DCM, DEM, NvM, MCAL)", "EB tresos", "Bootloaders", "UDS (ISO 14229)", "CAN", "SENT (SAE J2716)", "ASPICE"],
@@ -12,8 +12,9 @@ const skills = [
     label: "Tools",
     items: ["Vector CANoe", "CANdb++", "Vehicle Spy", "PCAN", "S32 Design Studio", "TASKING", "PEmicro", "JTAG/SWD", "GCC/Clang", "CMake"],
   },
+  { label: "Data & Apps", items: ["Power Apps", "Power Automate", "SharePoint", "Python/SQL scripting"] },
+  { label: "On-Device AI", items: ["MLX", "llama.cpp", "Ollama", "Core ML", "Whisper", "Parakeet", "MCP", "Docker", "Tailscale"] },
   { label: "Process", items: ["Git", "SVN", "Jira", "Agile/Scrum", "Requirements traceability"] },
-  { label: "Side Projects", items: ["Whisper", "Transformers.js", "Ollama", "Docker", "React", "Tailwind", "Flutter", "Firebase"] },
 ];
 
 export default skills;

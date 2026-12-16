@@ -1,170 +1,132 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { ease } from "./Section.jsx";
+import { Stop } from "./Section.jsx";
 
-const STATS = [
-  { num: "3",    label: "Years in industry" },
-  { num: "3",    label: "OEM programs" },
-  { num: "200+", label: "Jira issues owned" },
-  { num: "2028", label: "M.S. expected" },
-];
+const Arrow = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" />
+  </svg>
+);
 
-export default function Hero({ profile }) {
+export default function Hero({ profile, resumeHref }) {
+  const photo = import.meta.env.BASE_URL + profile.photo.base;
+  const sizes = "(min-width: 1024px) 380px, (min-width: 640px) 60vw, 100vw";
+
   return (
-    <section
-      id="top"
-      className="border-b-4 border-black swiss-grid min-h-screen flex flex-col pt-14"
-    >
-      <div className="swiss-wrap flex-1 py-10 md:py-14 flex flex-col justify-between">
+    <section id="top" className="relative border-b-2 border-ink min-h-[100svh] flex flex-col pt-14 overflow-hidden">
+      {/* Grid texture, fading out toward the bottom */}
+      <div className="swiss-grid fade-down absolute inset-0 pointer-events-none" aria-hidden="true" />
 
+      <div className="relative swiss-wrap w-full flex-1 py-10 md:py-14 flex flex-col">
         {/* Status label */}
-        <motion.div
-          className="flex items-center gap-3 mb-8"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease }}
-        >
-          <span className="w-2 h-2 bg-[#ff3000] flex-shrink-0" aria-hidden="true" />
-          <span className="swiss-label text-[#ff3000]">{profile.status}</span>
-        </motion.div>
+        <div className="rise flex items-center gap-3 mb-8 md:mb-10">
+          <span className="relative flex w-2 h-2 flex-shrink-0" aria-hidden="true">
+            <span className="absolute inset-0 bg-accent animate-ping opacity-60 motion-reduce:hidden" />
+            <span className="relative w-2 h-2 bg-accent" />
+          </span>
+          <span className="swiss-label text-accent-ink">{profile.status}</span>
+        </div>
 
-        {/* Main layout */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left: text block */}
           <div className="lg:col-span-8 flex flex-col">
-
-            {/* Name — massive display type */}
-            <motion.h1
-              className="font-black uppercase leading-none tracking-tighter text-black"
-              style={{ fontSize: "clamp(4.2rem, 14vw, 11rem)" }}
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease, delay: 0.05 }}
+            <h1
+              className="rise font-black uppercase leading-[0.86] tracking-[-0.045em] text-ink"
+              style={{ fontSize: "clamp(4.2rem, 12.5vw, 10.5rem)", "--d": "60ms" }}
             >
-              LEMMY
+              Lemmy{" "}
               <br />
-              LIN
-            </motion.h1>
+              Lin<Stop />
+            </h1>
 
-            {/* Swiss Red rule — slides in */}
-            <motion.div
-              className="h-1.5 w-16 bg-[#ff3000] mt-5 mb-5 origin-left"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.35, ease, delay: 0.4 }}
-              aria-hidden="true"
-            />
+            <div className="grow-x h-1.5 w-16 bg-accent mt-7 mb-6" style={{ "--d": "380ms" }} aria-hidden="true" />
 
-            {/* Role line */}
-            <motion.p
-              className="swiss-label text-black mb-4"
-              style={{ fontSize: "0.72rem", letterSpacing: "0.2em" }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.45 }}
-            >
+            <p className="rise swiss-label text-ink mb-4 !text-[0.74rem] !tracking-[0.18em]" style={{ "--d": "420ms" }}>
               {profile.title}
-            </motion.p>
+            </p>
 
-            {/* Tagline */}
-            <motion.p
-              className="text-base md:text-lg text-gray-600 leading-relaxed max-w-xl mb-10"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease, delay: 0.5 }}
-            >
+            <p className="rise text-base md:text-lg text-sub leading-relaxed max-w-[44rem] mb-10" style={{ "--d": "480ms" }}>
               {profile.tagline}
-            </motion.p>
+            </p>
 
-            {/* CTAs */}
-            <motion.div
-              className="flex flex-wrap gap-3 mb-12"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease, delay: 0.55 }}
-            >
+            <div className="rise flex flex-wrap gap-3 mb-12" style={{ "--d": "540ms" }}>
               <a href="#projects" className="btn btn-primary">
                 See Projects
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" />
-                </svg>
+                <Arrow />
               </a>
-              <a
-                href={`${import.meta.env.BASE_URL}Resume.pdf`}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-secondary"
-              >
+              <a href={resumeHref} target="_blank" rel="noreferrer" className="btn btn-secondary">
                 View Résumé&nbsp;↗
               </a>
-            </motion.div>
+            </div>
 
-            {/* Stats bar */}
-            <motion.div
-              className="border-t-2 border-black"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.62 }}
-            >
-              <div className="grid grid-cols-2 sm:grid-cols-4">
-                {STATS.map(({ num, label }, i) => (
-                  <div
-                    key={label}
-                    className={`py-6 ${i < STATS.length - 1 ? "sm:border-r-2 sm:border-black" : ""} ${i > 0 ? "sm:pl-6" : ""} ${i % 2 === 0 && i < STATS.length - 1 ? "border-r-2 border-black sm:border-r-0 pr-6 sm:pr-0" : "pl-6 sm:pl-0"}`}
-                  >
-                    <div className="font-black text-3xl md:text-4xl leading-none text-black">
-                      {num}
-                    </div>
-                    <div className="swiss-label text-gray-500 mt-1.5">{label}</div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+            {/* Stats */}
+            <dl className="rise grid grid-cols-2 sm:grid-cols-4 border-t-2 border-ink mt-auto" style={{ "--d": "600ms" }}>
+              {profile.stats.map(({ num, label }, i) => (
+                <div
+                  key={label}
+                  className={[
+                    "py-5 flex flex-col-reverse",
+                    i % 2 === 1 ? "border-l-2 border-ink pl-5" : "pr-5",
+                    i >= 2 ? "border-t-2 border-ink sm:border-t-0" : "",
+                    i === 2 ? "sm:border-l-2 sm:pl-5" : "",
+                  ].join(" ")}
+                >
+                  <dt className="swiss-label text-faint mt-2">{label}</dt>
+                  <dd className="font-black text-3xl md:text-[2.6rem] leading-none tracking-tight tabular-nums text-ink">
+                    {num}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           {/* Right: photo + meta card */}
-          <motion.div
-            className="lg:col-span-4"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.45, ease, delay: 0.2 }}
-          >
-            {/* Photo — 4px black border, slight grayscale */}
-            <div className="border-4 border-black">
-              <img
-                src={profile.headshotUrl}
-                alt={profile.name}
-                className="w-full aspect-[3/4] object-cover object-top block"
-                style={{ filter: "grayscale(12%) contrast(1.02)" }}
-              />
-            </div>
+          <div className="rise lg:col-span-4 w-full max-w-[420px] lg:max-w-none" style={{ "--d": "200ms" }}>
+            <figure className="relative border-2 border-ink bg-surface">
+              <picture>
+                <source type="image/webp" srcSet={`${photo}-640.webp 640w, ${photo}-1200.webp 1200w`} sizes={sizes} />
+                <img
+                  src={`${photo}-640.jpg`}
+                  srcSet={`${photo}-640.jpg 640w, ${photo}-1200.jpg 1200w`}
+                  sizes={sizes}
+                  width="1200"
+                  height="1200"
+                  alt={profile.photo.alt}
+                  fetchpriority="high"
+                  className="block w-full aspect-square object-cover"
+                />
+              </picture>
+              <figcaption className="absolute left-0 bottom-0 bg-ink text-paper swiss-label px-3 py-2">
+                {profile.photo.caption}
+              </figcaption>
+            </figure>
 
-            {/* Meta info box — dot-pattern muted background */}
-            <div className="border-4 border-t-0 border-black p-5 bg-[#f2f2f2] swiss-dots">
-              <div className="space-y-4">
+            <div className="border-2 border-t-0 border-ink bg-surface">
+              <dl className="divide-y divide-rule">
                 {profile.now.map(({ label, value }) => (
-                  <div key={label}>
-                    <div className="swiss-label text-gray-500 mb-1">{label}</div>
-                    <div className="text-sm font-semibold">{value}</div>
+                  <div key={label} className="px-5 py-3.5">
+                    <dt className="swiss-label text-faint mb-1">{label}</dt>
+                    <dd className="text-sm font-semibold leading-snug">{value}</dd>
                   </div>
                 ))}
-                <div className="pt-3 border-t-2 border-black flex flex-wrap gap-x-5 gap-y-2">
-                  {profile.links.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="swiss-label text-black hover:text-[#ff3000] transition-colors duration-150"
-                    >
-                      {s.label}&nbsp;↗
-                    </a>
-                  ))}
-                </div>
+              </dl>
+              <div className="border-t-2 border-ink px-5 py-3.5 flex flex-wrap gap-x-5 gap-y-2">
+                <a href={`mailto:${profile.email}`} className="swiss-label ulink text-ink hover:text-accent-ink">
+                  Email
+                </a>
+                {profile.links.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="swiss-label ulink text-ink hover:text-accent-ink"
+                  >
+                    {s.label}&nbsp;↗
+                  </a>
+                ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

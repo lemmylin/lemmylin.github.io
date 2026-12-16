@@ -15,6 +15,8 @@ import Education from "./components/Education.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 
+const resumeHref = `${import.meta.env.BASE_URL}Resume.pdf`;
+
 export default function App() {
   const [showTop, setShowTop] = React.useState(false);
 
@@ -28,32 +30,33 @@ export default function App() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-0 focus:top-0 focus:z-[200] focus:bg-[#ff3000] focus:text-white focus:px-6 focus:py-3 focus:font-bold focus:uppercase focus:tracking-widest focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-0 focus:top-0 focus:z-[200] focus:bg-accent focus:text-white focus:px-6 focus:py-3 focus:font-bold focus:uppercase focus:tracking-widest focus:outline-none"
       >
         Skip to content
       </a>
 
-      <Header />
+      <Header resumeHref={resumeHref} />
 
-      <main id="main" className="swiss-noise">
-        <Hero profile={profile} />
+      <main id="main">
+        <Hero profile={profile} resumeHref={resumeHref} />
         <About about={about} />
         <Education education={education} />
         <Experience experience={experience} />
         <Projects projects={projects} />
         <Skills skills={skills} />
-        <Contact profile={profile} />
+        <Contact profile={profile} resumeHref={resumeHref} />
       </main>
 
-      <Footer profile={profile} />
+      <Footer name={profile.name} />
 
       {/* Back to top */}
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`fixed bottom-6 right-6 z-40 w-10 h-10 flex items-center justify-center bg-black text-white border-2 border-black transition-all duration-150 hover:bg-[#ff3000] hover:border-[#ff3000] ${
-          showTop ? "opacity-100" : "opacity-0 pointer-events-none"
+        tabIndex={showTop ? 0 : -1}
+        className={`fixed bottom-6 right-6 z-40 w-11 h-11 flex items-center justify-center bg-ink text-paper border-2 border-ink transition-[opacity,transform,background-color,border-color] duration-200 hover:bg-accent hover:border-accent hover:text-white ${
+          showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
         }`}
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">

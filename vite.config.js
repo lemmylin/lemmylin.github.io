@@ -9,5 +9,9 @@ const base = isUserSite ? '/' : (repo ? `/${repo}/` : '/')
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base
+  base,
+  // Shown in the footer as "Updated <month year>"
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+  },
 })

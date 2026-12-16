@@ -1,182 +1,237 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────
+   THEME
+   Swiss palette as CSS variables, so every utility (bg-paper, text-ink,
+   border-ink, text-accent-ink …) switches with the device's light/dark setting.
+───────────────────────────────────────────── */
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-surface: #f2f2f2;
+  --color-sub: #4d4d4d;        /* body copy */
+  --color-faint: #666666;      /* labels, meta */
+  --color-rule: #d6d6d6;       /* soft inner dividers */
+  --color-accent: #ff3000;     /* red fills: bars, squares */
+  --color-accent-ink: #d42800; /* red text, darker so small type stays readable */
+
+  /* Inverted blocks: open accordion row, hovered project card */
+  --color-block: #0a0a0a;
+  --color-on-block: #ffffff;
+  --color-on-block-sub: #b0b0b0;
+  --color-block-rule: #333333;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #0d0d0d;
+    --color-ink: #f2f2f0;
+    --color-surface: #171717;
+    --color-sub: #b8b8b4;
+    --color-faint: #8f8f8b;
+    --color-rule: #2c2c2c;
+    --color-accent: #ff3d14;
+    --color-accent-ink: #ff5c38;
+
+    --color-block: #1d1d1d;
+    --color-on-block: #f2f2f0;
+    --color-on-block-sub: #a5a5a1;
+    --color-block-rule: #383838;
+  }
+}
+
+/* ─────────────────────────────────────────────
    BASE
 ───────────────────────────────────────────── */
 
 html {
+  color-scheme: light dark;
   scroll-behavior: smooth;
-  scroll-padding-top: 3.5rem;
-  color-scheme: light;
+  scroll-padding-top: 4rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: "Inter", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss03"; /* Inter: single-storey a, rounder quotes */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #ffffff;
-  color: #000000;
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
+p, li { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
 ::selection {
-  background: #ff3000;
+  background: var(--color-accent);
   color: #ffffff;
 }
 
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: #f2f2f2; }
-::-webkit-scrollbar-thumb { background: #000; }
-::-webkit-scrollbar-thumb:hover { background: #ff3000; }
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-ink); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
 
 /* ─────────────────────────────────────────────
-   SWISS TEXTURE PATTERNS
-   Applied to muted gray surfaces for depth
+   TEXTURE
+   24px Swiss grid, drawn in the ink color so it works in both schemes.
+   Used on its own layer with a fade so it never sits behind body text at full strength.
 ───────────────────────────────────────────── */
 
-/* 24px grid — hero backgrounds, feature areas */
 .swiss-grid {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--color-ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 6%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
+  background-position: -1px -1px;
 }
 
-/* 16px dot matrix — section headers, sidebars */
-.swiss-dots {
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-/* 45° diagonal lines — section label bars */
-.swiss-diagonal {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0,
-    transparent 9px,
-    rgba(0, 0, 0, 0.025) 9px,
-    rgba(0, 0, 0, 0.025) 10px
-  );
-}
-
-/* Noise overlay — body background texture */
-.swiss-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.012'/%3E%3C/svg%3E");
+.fade-down {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
 }
 
 /* ─────────────────────────────────────────────
-   TYPOGRAPHY UTILITIES
+   TYPE + LAYOUT HELPERS
 ───────────────────────────────────────────── */
 
-/* Small uppercase label — section prefixes, meta labels */
+/* Small uppercase label: meta, section numbers, nav */
 .swiss-label {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.25;
 }
 
-/* ─────────────────────────────────────────────
-   LAYOUT
-───────────────────────────────────────────── */
+:root { --gutter: 1.5rem; --wrap: 1320px; }
+@media (min-width: 640px) { :root { --gutter: 2.5rem; } }
+@media (min-width: 1024px) { :root { --gutter: 4rem; } }
 
 .swiss-wrap {
-  max-width: 1440px;
+  max-width: var(--wrap);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-@media (min-width: 640px) {
-  .swiss-wrap { padding-left: 2.5rem; padding-right: 2.5rem; }
+/* Full-bleed two-column cards whose text still lines up with .swiss-wrap content */
+.card-pad {
+  --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  padding: 2rem var(--gutter);
 }
-
-@media (min-width: 1024px) {
-  .swiss-wrap { padding-left: 4rem; padding-right: 4rem; }
+@media (min-width: 768px) {
+  .card-pad { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .card-pad-l { padding-left: var(--edge); padding-right: 2.5rem; }
+  .card-pad-r { padding-left: 2.5rem; padding-right: var(--edge); }
 }
 
 /* Component classes live in a layer so Tailwind utilities (hidden, h-9…) can override them */
 @layer components {
-  /* ─────────────────────────────────────────────
-     TAGS / CHIPS
-  ───────────────────────────────────────────── */
-
   .tag {
     display: inline-block;
-    padding: 0.2rem 0.5rem;
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: 1px solid #000000;
-    line-height: 1.5;
-    transition: background 0.15s ease, color 0.15s ease;
-    cursor: default;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    border: 1px solid currentColor;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-
-  .tag:hover {
-    background: #000000;
-    color: #ffffff;
-  }
-
-  /* ─────────────────────────────────────────────
-     BUTTONS
-  ───────────────────────────────────────────── */
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     padding: 0 1.5rem;
     height: 3rem;
-    font-family: "Inter", sans-serif;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
-    cursor: pointer;
-    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     white-space: nowrap;
-    border: none;
-    outline: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-
-  .btn:focus-visible {
-    outline: 2px solid #ff3000;
-    outline-offset: 2px;
-  }
+  .btn svg { transition: transform 0.2s ease; }
+  .btn:hover svg { transform: translateX(3px); }
 
   .btn-primary {
-    background: #000000;
-    color: #ffffff;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border: 2px solid var(--color-ink);
   }
-
   .btn-primary:hover {
-    background: #ff3000;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #ffffff;
   }
 
   .btn-secondary {
     background: transparent;
-    color: #000000;
-    border: 2px solid #000000;
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 
-  .btn-secondary:hover {
-    background: #000000;
-    color: #ffffff;
+  /* Text link with a red underline that grows on hover */
+  .ulink {
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease, color 0.15s ease;
   }
+  .ulink:hover { background-size: 100% 2px; }
 }
 
 /* ─────────────────────────────────────────────
-   REDUCED MOTION
+   MOTION
+   Hero rises in on load; sections fade up once as they scroll into view.
 ───────────────────────────────────────────── */
 
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+.grow-x { transform-origin: left; animation: grow-x 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  html { scroll-behavior: auto; }
+  .rise, .grow-x { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* Printing never scrolls, so show everything that would normally fade in */
+@media print {
+  .reveal, .rise, .grow-x { opacity: 1 !important; transform: none !important; animation: none !important; }
 }

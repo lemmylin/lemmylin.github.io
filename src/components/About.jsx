@@ -1,41 +1,40 @@
 import React from "react";
-import { motion } from "framer-motion";
-import Section, { useFadeIn } from "./Section.jsx";
+import Section, { Reveal } from "./Section.jsx";
 
 export default function About({ about }) {
-  const fade = useFadeIn();
-
   return (
     <Section id="about" num="01" title="About">
-      <div className="swiss-wrap py-12 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
-          <motion.div className="lg:col-span-3" {...fade(0)}>
-            <p className="text-xl md:text-2xl font-semibold leading-relaxed text-black mb-6">
+      <div className="swiss-wrap py-14 md:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <Reveal className="lg:col-span-7">
+            <p className="text-2xl md:text-[1.9rem] font-bold leading-[1.3] tracking-[-0.015em] text-ink mb-8">
               {about.intro}
             </p>
-            <div className="space-y-4">
+            <div className="space-y-5 max-w-[40rem]">
               {about.paragraphs.map((p, i) => (
-                <p key={i} className="text-base text-gray-600 leading-relaxed">
+                <p key={i} className="text-base md:text-[1.05rem] text-sub leading-relaxed">
                   {p}
                 </p>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
 
-          <motion.div className="lg:col-span-2" {...fade(0.08)}>
-            <p className="swiss-label text-[#ff3000] mb-4">Outside of school</p>
-            <ul className="border-t-2 border-black">
-              {about.interests.map((item) => (
+          <Reveal className="lg:col-span-5" delay={100}>
+            <p className="swiss-label text-accent-ink mb-4">Outside of school</p>
+            <ul className="border-t-2 border-ink">
+              {about.interests.map((item, i) => (
                 <li
                   key={item}
-                  className="flex gap-3 py-3 border-b border-black text-sm text-gray-700 leading-relaxed"
+                  className="grid grid-cols-[2rem_1fr] py-3 border-b border-rule text-sm text-sub leading-relaxed"
                 >
-                  <span className="text-[#ff3000] font-bold flex-shrink-0">—</span>
+                  <span className="text-accent-ink font-bold tabular-nums text-xs pt-0.5">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   {item}
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </Section>

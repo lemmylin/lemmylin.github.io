@@ -1,39 +1,66 @@
-import React from "react";
-import { useReducedMotion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
 
-export const ease = [0, 0, 0.2, 1];
+/* Fades its children up once when they scroll into view (CSS in index.css; off with reduced motion). */
+export function Reveal({ as: Tag = "div", delay = 0, className = "", style, children, ...rest }) {
+  const ref = useRef(null);
 
-/* Scroll-triggered fade-up; returns no-op props when reduced motion is on */
-export function useFadeIn() {
-  const reduce = useReducedMotion();
-  return (delay = 0, y = 14) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "-8% 0px" },
-          transition: { duration: 0.35, delay, ease },
-        };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("is-in");
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("is-in");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <Tag ref={ref} className={`reveal ${className}`} style={{ "--d": `${delay}ms`, ...style }} {...rest}>
+      {children}
+    </Tag>
+  );
 }
 
-/* Numbered gray label bar at the top of each section */
-export function SectionHeader({ num, title }) {
+/* Square red full stop for display headings (Inter's own period is round) */
+export function Stop() {
   return (
-    <div className="border-b-2 border-black bg-[#f2f2f2] swiss-diagonal">
-      <div className="swiss-wrap py-5 flex items-center gap-4">
-        <span className="font-black text-[#ff3000] text-sm tabular-nums">{num}</span>
-        <span className="w-4 h-px bg-black flex-shrink-0" aria-hidden="true" />
-        <h2 className="font-black uppercase tracking-widest text-xs">{title}</h2>
+    <span
+      className="inline-block w-[0.15em] h-[0.15em] bg-accent ml-[0.05em] align-baseline"
+      aria-hidden="true"
+    />
+  );
+}
+
+/* Numbered label bar at the top of each section */
+export function SectionHeader({ num, title, aside }) {
+  return (
+    <div className="border-b-2 border-ink bg-surface">
+      <div className="swiss-wrap py-4 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <span className="font-black text-accent-ink text-sm tabular-nums">{num}</span>
+          <span className="w-6 h-[2px] bg-ink flex-shrink-0" aria-hidden="true" />
+          <h2 className="font-extrabold uppercase tracking-[0.18em] text-[0.78rem]">{title}</h2>
+        </div>
+        {aside && <span className="swiss-label text-faint hidden sm:block">{aside}</span>}
       </div>
     </div>
   );
 }
 
-export default function Section({ id, num, title, children }) {
+export default function Section({ id, num, title, aside, children }) {
   return (
-    <section id={id} className="border-b-4 border-black">
-      <SectionHeader num={num} title={title} />
+    <section id={id} className="border-b-2 border-ink">
+      <SectionHeader num={num} title={title} aside={aside} />
       {children}
     </section>
   );

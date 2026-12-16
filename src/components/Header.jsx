@@ -9,10 +9,10 @@ const NAV = [
   { href: "#contact",    label: "Contact" },
 ];
 
-export default function Header() {
-  const [scrolled, setScrolled]   = useState(false);
-  const [active,   setActive]     = useState("");
-  const [menuOpen, setMenuOpen]   = useState(false);
+export default function Header({ resumeHref }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -46,43 +46,47 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white transition-[border-color] duration-200 ${
-        scrolled ? "border-b-2 border-black" : "border-b-2 border-transparent"
+      ref={menuRef}
+      className={`fixed top-0 left-0 right-0 z-50 border-b-2 transition-[border-color,background-color] duration-200 ${
+        scrolled || menuOpen
+          ? "border-ink bg-paper/90 backdrop-blur-md backdrop-saturate-150"
+          : "border-transparent bg-paper"
       }`}
     >
-      <div className="swiss-wrap flex items-center justify-between h-14" ref={menuRef}>
+      <div className="swiss-wrap flex items-center justify-between h-14">
         {/* Logotype */}
-        <a
-          href="#top"
-          aria-label="Lemmy Lin — Home"
-          className="text-sm font-black uppercase tracking-widest hover:text-[#ff3000] transition-colors duration-150"
-        >
-          LL
+        <a href="#top" aria-label="Lemmy Lin, back to top" className="group flex items-center gap-2.5">
+          <span className="w-2.5 h-2.5 bg-accent transition-transform duration-200 group-hover:rotate-45" aria-hidden="true" />
+          <span className="text-sm font-black uppercase tracking-[0.2em] group-hover:text-accent-ink transition-colors duration-150">
+            Lemmy Lin
+          </span>
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
           {NAV.map(({ href, label }) => (
             <a
               key={href}
               href={href}
-              className={`swiss-label transition-colors duration-150 ${
-                active === href ? "text-[#ff3000]" : "text-black hover:text-[#ff3000]"
+              aria-current={active === href ? "true" : undefined}
+              className={`swiss-label relative py-1 transition-colors duration-150 ${
+                active === href ? "text-accent-ink" : "text-ink hover:text-accent-ink"
               }`}
             >
               {label}
+              <span
+                className={`absolute left-0 -bottom-0.5 h-[2px] bg-accent transition-all duration-200 ${
+                  active === href ? "w-full" : "w-0"
+                }`}
+                aria-hidden="true"
+              />
             </a>
           ))}
         </nav>
 
         {/* Right actions */}
         <div className="flex items-center gap-2">
-          <a
-            href={`${import.meta.env.BASE_URL}Resume.pdf`}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden md:inline-flex btn btn-secondary h-9 px-4"
-          >
+          <a href={resumeHref} target="_blank" rel="noreferrer" className="hidden lg:inline-flex btn btn-secondary h-9 px-4">
             Résumé&nbsp;↗
           </a>
 
@@ -92,7 +96,7 @@ export default function Header() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="md:hidden w-10 h-10 flex items-center justify-center border-2 border-black hover:bg-black hover:text-white transition-colors duration-150"
+            className="lg:hidden w-10 h-10 flex items-center justify-center border-2 border-ink hover:bg-ink hover:text-paper transition-colors duration-150"
           >
             {menuOpen ? (
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -109,28 +113,29 @@ export default function Header() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div id="mobile-nav" className="md:hidden bg-white border-t-2 border-black">
-          <div className="swiss-wrap py-3 flex flex-col">
-            {NAV.map(({ href, label }) => (
+        <div id="mobile-nav" className="lg:hidden border-t-2 border-ink bg-paper">
+          <div className="swiss-wrap py-2 flex flex-col">
+            {NAV.map(({ href, label }, i) => (
               <a
                 key={href}
                 href={href}
                 onClick={() => setMenuOpen(false)}
-                className={`py-3 border-b border-black swiss-label transition-colors duration-150 ${
-                  active === href ? "text-[#ff3000]" : "text-black hover:text-[#ff3000]"
+                className={`flex items-center gap-4 py-3.5 border-b border-rule swiss-label transition-colors duration-150 ${
+                  active === href ? "text-accent-ink" : "text-ink hover:text-accent-ink"
                 }`}
               >
+                <span className="text-accent-ink tabular-nums w-5">{String(i + 1).padStart(2, "0")}</span>
                 {label}
               </a>
             ))}
             <a
-              href={`${import.meta.env.BASE_URL}Resume.pdf`}
+              href={resumeHref}
               target="_blank"
               rel="noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="pt-3 swiss-label text-black hover:text-[#ff3000] transition-colors duration-150"
+              className="py-3.5 swiss-label text-ink hover:text-accent-ink transition-colors duration-150"
             >
-              Résumé&nbsp;↗
+              Résumé (PDF)&nbsp;↗
             </a>
           </div>
         </div>
