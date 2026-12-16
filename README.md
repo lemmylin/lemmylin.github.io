@@ -26,6 +26,7 @@ Both are one React app (`src/Root.jsx`) built from two HTML entries (`index.html
 - `Landing.jsx`: the text on top of the scene (headline, rotating "I build…" line, CTA, clock, pet counter, custom cursor). It lazy-loads `scene.js`, and falls back to a flat gradient if WebGL isn't available.
 - `scene.js`: three.js. Everything is modeled from primitives in code: the couch, blankets, Lemmy (two-bone IK arms that stroke the cats), the gray cat (purring, eyes closed) and the tabby-and-white cat (canvas-painted stripes and face, slow blinks, head follows your cursor), the lamp, the Mac mini, a shader sky, a distant city with nods to Shanghai and Macau, bloom and film grain. The colors are in the `C` palette at the top.
 - `landing.css`: styles for the intro only (code-split with it).
+- The cats are Ash (gray, left) and Mia (tabby-and-white, right).
 - Clickable: both cats (hearts and a line), Lemmy (waves), the lamp (on/off), the Mac mini. Lines are in `lines` in `scene.js`.
 - `prefers-reduced-motion` skips the camera swoop and the wipe.
 

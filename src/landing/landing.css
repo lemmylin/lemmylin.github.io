@@ -293,7 +293,8 @@ html.landing-lock body {
   transform: translate(calc(var(--rx) - 50%), calc(var(--ry) - 50%));
   transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
-.landing-cursor .c-ring.on { width: 64px; height: 64px; background: rgba(255, 48, 0, 0.9); border-color: transparent; }
+.landing-cursor .c-ring.on { width: auto; min-width: 64px; height: 64px; padding: 0 16px; border-radius: 999px; background: rgba(255, 48, 0, 0.9); border-color: transparent; }
+.landing-cursor .c-ring em { white-space: nowrap; }
 .landing-cursor .c-ring em { font-family: var(--serif); font-size: 1rem; color: #fff; }
 
 /* leaving: fade the UI as the wipe starts */

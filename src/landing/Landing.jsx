@@ -157,8 +157,8 @@ export default function Landing({ onEnter, portfolioHref, reducedMotion }) {
       </div>
 
       <p className="sr-only">
-        An animated 3D illustration: Lemmy sits on a couch on a small floating island at night, petting his two cats, a
-        gray cat curled up and purring and a brown tabby-and-white cat watching you.
+        An animated 3D illustration: Lemmy sits on a couch on a small floating island at night, petting his two cats:
+        Ash, a gray cat curled up and purring, and Mia, a brown tabby-and-white cat watching you.
       </p>
 
       {/* top bar */}
@@ -201,7 +201,7 @@ export default function Landing({ onEnter, portfolioHref, reducedMotion }) {
             </svg>
           </a>
           <span className="landing-or">
-            or stay: drag to look around, tap the cats
+            or stay: drag to look around, tap Ash and Mia
           </span>
         </div>
       </main>

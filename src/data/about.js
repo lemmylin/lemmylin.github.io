@@ -11,7 +11,7 @@ const about = {
     "Road trips and hiking: Smoky Mountains, Pictured Rocks, Acadia",
     "Cooking, mostly Korean short ribs and whatever the air fryer can handle",
     "3D printing functional parts on a Bambu P1S: Gridfinity storage, cable organizers, car accessories",
-    "Cats",
+    "My cats, Ash (gray) and Mia (tabby)",
     "Karaoke",
     "Messing with car electronics",
     "Running a home server",

@@ -1,6 +1,6 @@
 /*
   The landing diorama: a couch on a floating island in a neon night, with Lemmy petting
-  the gray cat (left) and the tabby-and-white cat (right). Everything is built from
+  Ash, the gray cat (left), and Mia, the tabby-and-white cat (right). Everything is built from
   primitives in code; there are no model files or photos.
 
   createScene() returns a small controller: { exit(), dispose() }.
@@ -308,7 +308,7 @@ function wordTexture(text, { font, color, w = 512, h = 160, stroke = false, lett
 }
 
 function ringTextTexture() {
-  const label = "LEMMY LIN  ✦  EMBEDDED SOFTWARE  ✦  ON-DEVICE AI  ✦  TWO CATS  ✦  LANSING, MI  ✦  ";
+  const label = "LEMMY LIN  ✦  EMBEDDED SOFTWARE  ✦  ON-DEVICE AI  ✦  ASH & MIA  ✦  LANSING, MI  ✦  ";
   const t = canvasTexture(
     4096,
     128,
@@ -1292,8 +1292,8 @@ export async function createScene({ canvas, overlay, reducedMotion = false, onRe
 
   /* interaction */
   const pickables = [
-    { obj: gray.group, id: "gray", label: "pet" },
-    { obj: tabby.group, id: "tabby", label: "pet" },
+    { obj: gray.group, id: "gray", label: "pet Ash" },
+    { obj: tabby.group, id: "tabby", label: "pet Mia" },
     { obj: person.group, id: "person", label: "say hi" },
     { obj: table.group, id: "mini", label: "ping" },
     { obj: lamp.group, id: "lamp", label: "lamp" },
@@ -1351,9 +1351,9 @@ export async function createScene({ canvas, overlay, reducedMotion = false, onRe
     onPet?.(pets);
   };
   const lines = {
-    gray: ["prrrrrrr", "mrrp.", "five more minutes", "*headbutts your hand*", "do not stop."],
-    tabby: ["meow?", "*slow blink*", "is that a treat", "pspsps yourself", "I saw that."],
-    person: ["hi! I'm Lemmy.", "the portfolio's that way →", "they help me debug.", "say hi to the cats too"],
+    gray: ["prrrrrrr", "mrrp.", "Ash: five more minutes", "*Ash headbutts your hand*", "do not stop."],
+    tabby: ["meow?", "*slow blink*", "Mia: is that a treat", "pspsps yourself", "Mia saw that."],
+    person: ["hi! I'm Lemmy.", "the portfolio's that way →", "Ash and Mia help me debug.", "say hi to Ash and Mia"],
     mini: ["pong.", "home server: awake", "running a 35B model, don't mind me"],
   };
   const pickLine = (id) => lines[id][Math.floor(rand() * lines[id].length)];
